@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Dental 83 Dashboard - 2569 (Samut Prakan)</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f9; margin: 20px; }
+        .container { max-width: 1000px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .summary-box { display: flex; justify-content: space-between; margin-bottom: 30px; }
+        .card { background: #007bff; color: white; padding: 20px; border-radius: 8px; width: 45%; text-align: center; }
+        .card.sec { background: #28a745; }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📊 แดชบอร์ดผลงานบริการทันตกรรม (ตาราง s_dental_83) ปี 2569</h2>
+    <p>พื้นที่: จังหวัดสมุทรปราการ (11) | อัปเดตล่าสุด: 2026-07-13</p>
+    
+    <div class="summary-box">
+        <div class="card">
+            <h3>ผลงานสะสมรวมทั้งจังหวัด</h3>
+            <h1>19,308 ราย</h1>
+        </div>
+        <div class="card sec">
+            <h3>จำนวนสถานพยาบาลที่ส่งข้อมูล</h3>
+            <h1>85 แห่ง</h1>
+        </div>
+    </div>
+
+    <canvas id="monthlyChart" width="400" height="180"></canvas>
+</div>
+
+<script>
+const ctx = document.getElementById('monthlyChart').getContext('2d');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['ต.ค.', 'พ.ย.', 'ธ.ค.', 'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.'],
+        datasets: [{
+            label: 'จำนวนผู้รับบริการ (ราย)',
+            data: [2422, 3111, 3212, 2752, 1760, 2326, 1123, 1515, 10268, 1842, 0, 0],
+            backgroundColor: 'rgba(54, 162, 235, 0.7)',
+            borderColor: 'rgba(54, 162, 235, 1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: { y: { beginAtZero: true } }
+    }
+});
+</script>
+
+</body>
+</html>
